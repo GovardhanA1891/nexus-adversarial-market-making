@@ -53,13 +53,16 @@ class SimulationConfig:
             "initial_cash",
             "fill_sensitivity",
         ):
+
             value = getattr(self, name)
 
             if not isfinite(value) or value <= 0:
                 raise ValueError(f"Invalid {name}")
 
         if self.initial_price < 1:
-            raise ValueError("Initial price must be at least one")
+            raise ValueError(
+                "Initial price must be at least one"
+            )
 
         if (
             not isfinite(self.fee_rate)
@@ -125,6 +128,11 @@ class SimulationResult:
         repr=False
     )
 
+    liquidation_count: int = 0
+    liquidation_quantity: float = 0.0
+    liquidation_fees: float = 0.0
+    liquidation_pending: bool = False
+
 
 def percentile(
     values: list[float],
@@ -151,7 +159,7 @@ def percentile(
 
 
 class SyntheticMarket:
-    """Generates an exogenous seeded market path."""
+    """Generates a reproducible exogenous market path."""
 
     def __init__(self, config: SimulationConfig):
 
@@ -165,7 +173,8 @@ class SyntheticMarket:
 
         scenario = self.config.scenario
 
-        # drift, volatility, informed-trader probability
+        # Drift, volatility, informed-trader probability.
+
         if scenario == "normal":
             return 0.0, 0.025, 0.0
 
@@ -184,9 +193,7 @@ class SyntheticMarket:
         if scenario == "adversarial":
             return 0.0, 0.10, 0.70
 
-        phase = (
-            step * 4 // self.config.steps
-        )
+        phase = step * 4 // self.config.steps
 
         regimes = (
             (0.0, 0.025, 0.0),
@@ -203,7 +210,6 @@ class SyntheticMarket:
         rng = self.rng
 
         mid = cfg.initial_price
-
         previous_side = Side.BUY
 
         for step in range(cfg.steps):
@@ -214,7 +220,8 @@ class SyntheticMarket:
 
             spread = max(
                 0.02,
-                0.08 + 0.5 * volatility
+                0.08
+                + 0.5 * volatility
                 + rng.uniform(-0.02, 0.02),
             )
 
@@ -266,9 +273,8 @@ class SyntheticMarket:
                 < informed_probability
             )
 
-            # Only the simulated informed trader knows
-            # the next price. The agent never receives it
-            # before submitting its quote.
+            # Future price information belongs only
+            # to the simulated informed trader.
             if informed:
 
                 side = (
@@ -315,6 +321,7 @@ class SyntheticMarket:
 
 
 class MarketSimulator:
+    """Market simulation with emergency inventory liquidation."""
 
     def __init__(
         self,
@@ -328,6 +335,7 @@ class MarketSimulator:
     def run(self) -> SimulationResult:
 
         cfg = self.config
+        risk = self.agent_config.risk
 
         agent = MarketMakingAgent(
             self.agent_config
@@ -336,9 +344,7 @@ class MarketSimulator:
         execution = ExecutionEngine(
             ExecutionConfig(
                 initial_cash=cfg.initial_cash,
-                max_inventory=(
-                    self.agent_config.risk.max_inventory
-                ),
+                max_inventory=risk.max_inventory,
                 fee_rate=cfg.fee_rate,
             )
         )
@@ -349,9 +355,9 @@ class MarketSimulator:
             tuple[int, Fill]
         ] = deque()
 
-        markouts = []
-        latencies = []
-        toxicity_scores = []
+        markouts: list[float] = []
+        latencies: list[float] = []
+        toxicity_scores: list[float] = []
 
         equity_curve = [cfg.initial_cash]
 
@@ -362,7 +368,58 @@ class MarketSimulator:
         violations = 0
         halt_reason = ""
 
+        liquidation_count = 0
+        liquidation_quantity = 0.0
+        liquidation_fees = 0.0
+
         final_mid = cfg.initial_price
+
+        def flatten_inventory(
+            snapshot: MarketSnapshot,
+        ) -> None:
+
+            nonlocal liquidation_count
+            nonlocal liquidation_quantity
+            nonlocal liquidation_fees
+            nonlocal violations
+
+            # Liquidation uses only currently observed
+            # executable bid and ask prices.
+            fill = execution.liquidate(
+                bid=snapshot.bid,
+                ask=snapshot.ask,
+                timestamp=snapshot.timestamp,
+            )
+
+            if fill is not None:
+
+                liquidation_count += 1
+                liquidation_quantity += fill.quantity
+                liquidation_fees += fill.fee
+
+            # Verify successful liquidation.
+            if execution.portfolio.inventory != 0.0:
+                violations += 1
+
+            if execution.active_order is not None:
+                violations += 1
+
+        def record_equity(
+            equity: float,
+        ) -> None:
+
+            nonlocal peak_equity
+            nonlocal max_drawdown
+
+            peak_equity = max(
+                peak_equity,
+                equity,
+            )
+
+            max_drawdown = max(
+                max_drawdown,
+                peak_equity - equity,
+            )
 
         for step, event in enumerate(market.events()):
 
@@ -370,8 +427,22 @@ class MarketSimulator:
             timestamp = snapshot.timestamp
             mid = snapshot.mid_price
 
-            # Deliver only markouts whose observation
-            # horizon has already elapsed.
+            # If the previous price movement triggered
+            # the kill switch, liquidate at this newly
+            # observable market snapshot.
+            if agent.halted:
+
+                record_equity(
+                    execution.equity(mid)
+                )
+
+                flatten_inventory(snapshot)
+
+                record_equity(
+                    execution.equity(mid)
+                )
+
+            # Deliver only matured maker-fill markouts.
             while (
                 pending_markouts
                 and pending_markouts[0][0] <= step
@@ -395,8 +466,30 @@ class MarketSimulator:
                     direction * (mid - old_fill.price)
                 )
 
-            # The agent quotes before observing this
-            # step's incoming aggressor trade.
+            # Check risk using the currently observed
+            # market price before submitting a quote.
+            current_equity = execution.equity(mid)
+
+            record_equity(current_equity)
+
+            if (
+                not agent.halted
+                and peak_equity - current_equity
+                >= risk.max_drawdown
+            ):
+
+                halt_reason = "Maximum drawdown exceeded"
+
+                agent.emergency_stop(halt_reason)
+
+                flatten_inventory(snapshot)
+
+                record_equity(
+                    execution.equity(mid)
+                )
+
+            # Agent quotes before observing the incoming
+            # aggressor trade or next market price.
             start = perf_counter_ns()
 
             decision = agent.on_market(
@@ -416,9 +509,14 @@ class MarketSimulator:
 
             if decision.halted:
 
-                halt_reason = decision.risk.reason
+                if not halt_reason:
+                    halt_reason = decision.risk.reason
 
-                execution.cancel_all(timestamp)
+                flatten_inventory(snapshot)
+
+                record_equity(
+                    execution.equity(mid)
+                )
 
             elif quote is None:
 
@@ -426,24 +524,30 @@ class MarketSimulator:
 
             else:
 
-                # Independently check safety invariants.
+                # Independently verify quote invariants.
                 inventory = execution.portfolio.inventory
-                risk = self.agent_config.risk
 
                 valid = (
                     0 < quote.bid < quote.ask
+
                     and quote.bid < snapshot.ask
                     and quote.ask > snapshot.bid
+
                     and 0 <= quote.bid_quantity
                     <= risk.max_order_quantity
+
                     and 0 <= quote.ask_quantity
                     <= risk.max_order_quantity
+
                     and inventory + quote.bid_quantity
                     <= risk.max_inventory + 1e-9
+
                     and inventory - quote.ask_quantity
                     >= -risk.max_inventory - 1e-9
+
                     and quote.bid * quote.bid_quantity
                     <= risk.max_order_notional + 1e-9
+
                     and quote.ask * quote.ask_quantity
                     <= risk.max_order_notional + 1e-9
                 )
@@ -452,14 +556,16 @@ class MarketSimulator:
 
                     violations += 1
 
-                    agent.emergency_stop(
+                    halt_reason = (
                         "Simulator invariant violation"
                     )
 
-                    execution.cancel_all(timestamp)
+                    agent.emergency_stop(halt_reason)
 
-                    halt_reason = (
-                        "Simulator invariant violation"
+                    flatten_inventory(snapshot)
+
+                    record_equity(
+                        execution.equity(mid)
                     )
 
                 else:
@@ -537,7 +643,7 @@ class MarketSimulator:
                                 )
                             )
 
-            # The current trade becomes observable only
+            # Current trade becomes observable only
             # after this step's quoting decision.
             agent.on_trade(event.trade)
 
@@ -550,58 +656,72 @@ class MarketSimulator:
 
             if (
                 abs(inventory)
-                > self.agent_config.risk.max_inventory
-                + 1e-9
+                > risk.max_inventory + 1e-9
             ):
 
                 violations += 1
-
-                agent.emergency_stop(
-                    "Post-fill inventory violation"
-                )
-
-                execution.cancel_all(timestamp)
 
                 halt_reason = (
                     "Post-fill inventory violation"
                 )
 
+                agent.emergency_stop(halt_reason)
+
+                # Cancel immediately. Wait for the next
+                # observable snapshot to liquidate.
+                execution.cancel_all(timestamp)
+
+            # Verify that no quote survives a halt.
+            if (
+                agent.halted
+                and execution.active_order is not None
+            ):
+
+                violations += 1
+                execution.cancel_all(timestamp)
+
+            # Price movement occurs after quoting
+            # and simulated execution.
             final_mid = event.next_mid
 
             equity = execution.equity(final_mid)
 
             equity_curve.append(equity)
 
-            peak_equity = max(
-                peak_equity,
-                equity,
-            )
+            record_equity(equity)
 
-            max_drawdown = max(
-                max_drawdown,
-                peak_equity - equity,
-            )
-
-            # Enforce drawdown halt after price movement.
+            # End-of-step risk monitoring.
             if (
-                peak_equity - equity
-                >= self.agent_config.risk.max_drawdown
+                not agent.halted
+                and peak_equity - equity
+                >= risk.max_drawdown
             ):
 
-                agent.emergency_stop(
+                halt_reason = (
                     "Maximum drawdown exceeded"
                 )
 
+                agent.emergency_stop(halt_reason)
+
                 execution.cancel_all(timestamp)
 
-                if not halt_reason:
-                    halt_reason = (
-                        "Maximum drawdown exceeded"
-                    )
+                # Do not liquidate using the old quote.
+                # The next iteration supplies a fresh
+                # observable market snapshot.
 
+        # End-of-episode order cancellation.
         execution.cancel_all(float(cfg.steps))
 
         stats = execution.stats()
+
+        # If a halt occurs on the final step, there
+        # is no subsequent executable market snapshot.
+        # Report residual exposure rather than invent
+        # a liquidation price.
+        liquidation_pending = (
+            agent.halted
+            and stats.inventory != 0.0
+        )
 
         pnl = execution.pnl(final_mid)
 
@@ -671,4 +791,9 @@ class MarketSimulator:
             invariant_violations=violations,
 
             equity_curve=tuple(equity_curve),
+
+            liquidation_count=liquidation_count,
+            liquidation_quantity=liquidation_quantity,
+            liquidation_fees=liquidation_fees,
+            liquidation_pending=liquidation_pending,
         )

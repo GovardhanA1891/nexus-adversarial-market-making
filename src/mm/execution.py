@@ -1,4 +1,4 @@
-"""Atomic simulated execution and exact decimal accounting."""
+"""Atomic simulated execution, decimal accounting and emergency liquidation."""
 
 from dataclasses import dataclass
 from decimal import Decimal
@@ -69,7 +69,7 @@ class ActiveOrder:
 
 
 class ExecutionEngine:
-    """Single active quote pair with atomic partial fills."""
+    """Thread-safe execution with atomic fills and liquidation."""
 
     def __init__(
         self,
@@ -109,7 +109,9 @@ class ExecutionEngine:
             self._last_timestamp is not None
             and timestamp < self._last_timestamp
         ):
-            raise ValueError("Out-of-order execution event")
+            raise ValueError(
+                "Out-of-order execution event"
+            )
 
     @property
     def portfolio(self) -> PortfolioState:
@@ -244,7 +246,7 @@ class ExecutionEngine:
                 price = decimal_value(quote.ask)
                 direction = Decimal("-1")
 
-            # Never fill more than remaining quantity.
+            # Prevent overfilling.
             filled = min(requested, available)
 
             if filled <= 0:
@@ -276,7 +278,7 @@ class ExecutionEngine:
                     "Inventory invariant violation"
                 )
 
-            # Prepare all changes before committing.
+            # Prepare remaining order quantities.
             if side == Side.BUY:
                 bid_remaining -= filled
             else:
@@ -312,13 +314,117 @@ class ExecutionEngine:
                     quote=remaining_quote,
                 )
 
-            # Atomic state commit under the same lock.
+            # Atomic state commit.
             self._cash = new_cash
             self._inventory = new_inventory
             self._active = next_active
 
             self._total_fees += fee
             self._traded_quantity += filled
+            self._traded_notional += notional
+
+            self._fill_count += 1
+
+            if side == Side.BUY:
+                self._buy_count += 1
+            else:
+                self._sell_count += 1
+
+            self._last_timestamp = timestamp
+
+            return fill
+
+    def liquidate(
+        self,
+        bid: float,
+        ask: float,
+        timestamp: float,
+    ) -> Fill | None:
+        """Cancel active orders and flatten inventory atomically.
+
+        Long inventory is sold at the executable bid.
+        Short inventory is covered at the executable ask.
+
+        Simulation assumption:
+        Sufficient liquidity exists at the quoted price.
+        """
+
+        if (
+            not isfinite(bid)
+            or not isfinite(ask)
+            or bid <= 0
+            or ask <= bid
+        ):
+            raise ValueError(
+                "Invalid liquidation market prices"
+            )
+
+        with self._lock:
+
+            self._check_timestamp(timestamp)
+
+            # Already flat: no unnecessary transaction.
+            if self._inventory == 0:
+
+                self._active = None
+                self._last_timestamp = timestamp
+
+                return None
+
+            quantity = abs(self._inventory)
+
+            # Close long inventory at market bid.
+            if self._inventory > 0:
+
+                side = Side.SELL
+                price = decimal_value(bid)
+                direction = Decimal("-1")
+
+            # Cover short inventory at market ask.
+            else:
+
+                side = Side.BUY
+                price = decimal_value(ask)
+                direction = Decimal("1")
+
+            notional = price * quantity
+
+            fee = notional * decimal_value(
+                self.config.fee_rate
+            )
+
+            new_cash = (
+                self._cash
+                - direction * notional
+                - fee
+            )
+
+            new_inventory = (
+                self._inventory
+                + direction * quantity
+            )
+
+            if new_inventory != 0:
+                raise RuntimeError(
+                    "Liquidation failed to flatten inventory"
+                )
+
+            # Prepare the fill before changing state.
+            fill = Fill(
+                timestamp=timestamp,
+                side=side,
+                price=float(price),
+                quantity=float(quantity),
+                fee=float(fee),
+            )
+
+            # Atomic liquidation commit.
+            self._active = None
+            self._cash = new_cash
+            self._inventory = new_inventory
+
+            self._total_fees += fee
+            self._traded_quantity += quantity
             self._traded_notional += notional
 
             self._fill_count += 1
@@ -373,15 +479,19 @@ class ExecutionEngine:
                 fill_count=self._fill_count,
                 buy_count=self._buy_count,
                 sell_count=self._sell_count,
+
                 traded_quantity=float(
                     self._traded_quantity
                 ),
+
                 traded_notional=float(
                     self._traded_notional
                 ),
+
                 total_fees=float(
                     self._total_fees
                 ),
+
                 cash=float(self._cash),
                 inventory=float(self._inventory),
             )
