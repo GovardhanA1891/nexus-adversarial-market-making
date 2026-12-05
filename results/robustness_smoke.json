@@ -1,0 +1,911 @@
+{
+  "scenarios": [
+    "mixed_regimes"
+  ],
+  "seeds_per_scenario": 1,
+  "market_episodes": 1,
+  "market_events": 1100,
+  "strategy_event_evaluations": 8800,
+  "terminal_liquidation": true,
+  "terminal_liquidation_assumption": "Synthetic executable BBO with sufficient depth and standard execution fees.",
+  "elapsed_seconds": 1.4401441999943927,
+  "summaries": [
+    {
+      "model": "toxicity_adaptive",
+      "episodes": 1,
+      "mean_pnl": 2.101942927,
+      "total_pnl": 2.101942927,
+      "profitability_pct": 100.0,
+      "first_place_pct": 100.0,
+      "baseline_win_pct": 100.0,
+      "mean_rank": 1,
+      "mean_drawdown": 22.437172923815524,
+      "worst_drawdown": 22.437172923815524,
+      "worst_pnl": 2.101942927,
+      "worst_5pct_mean_pnl": 2.101942927,
+      "halt_pct": 0.0,
+      "mean_fills": 198,
+      "zero_fill_episodes": 0,
+      "mean_terminal_cost": 0.03686402010257117,
+      "mean_fees": 1.251027073,
+      "violations": 0,
+      "pending_liquidations": 0,
+      "non_flat_episodes": 0,
+      "uncancelled_quote_episodes": 0
+    },
+    {
+      "model": "nexus_adaptive_v2",
+      "episodes": 1,
+      "mean_pnl": 0.444919217,
+      "total_pnl": 0.444919217,
+      "profitability_pct": 100.0,
+      "first_place_pct": 0.0,
+      "baseline_win_pct": 100.0,
+      "mean_rank": 2,
+      "mean_drawdown": 9.496299048330911,
+      "worst_drawdown": 9.496299048330911,
+      "worst_pnl": 0.444919217,
+      "worst_5pct_mean_pnl": 0.444919217,
+      "halt_pct": 0.0,
+      "mean_fills": 111,
+      "zero_fill_episodes": 0,
+      "mean_terminal_cost": 0.09314691089820654,
+      "mean_fees": 0.681230783,
+      "violations": 0,
+      "pending_liquidations": 0,
+      "non_flat_episodes": 0,
+      "uncancelled_quote_episodes": 0
+    },
+    {
+      "model": "signal_adaptive",
+      "episodes": 1,
+      "mean_pnl": -0.345706377,
+      "total_pnl": -0.345706377,
+      "profitability_pct": 0.0,
+      "first_place_pct": 0.0,
+      "baseline_win_pct": 100.0,
+      "mean_rank": 3,
+      "mean_drawdown": 18.280273702614068,
+      "worst_drawdown": 18.280273702614068,
+      "worst_pnl": -0.345706377,
+      "worst_5pct_mean_pnl": -0.345706377,
+      "halt_pct": 0.0,
+      "mean_fills": 330,
+      "zero_fill_episodes": 0,
+      "mean_terminal_cost": 0.1791684139380504,
+      "mean_fees": 2.406216377,
+      "violations": 0,
+      "pending_liquidations": 0,
+      "non_flat_episodes": 0,
+      "uncancelled_quote_episodes": 0
+    },
+    {
+      "model": "nexus_fusion",
+      "episodes": 1,
+      "mean_pnl": -7.904763065,
+      "total_pnl": -7.904763065,
+      "profitability_pct": 0.0,
+      "first_place_pct": 0.0,
+      "baseline_win_pct": 100.0,
+      "mean_rank": 4,
+      "mean_drawdown": 10.354816881170336,
+      "worst_drawdown": 10.354816881170336,
+      "worst_pnl": -7.904763065,
+      "worst_5pct_mean_pnl": -7.904763065,
+      "halt_pct": 0.0,
+      "mean_fills": 91,
+      "zero_fill_episodes": 0,
+      "mean_terminal_cost": 0.15942574496863227,
+      "mean_fees": 0.573353065,
+      "violations": 0,
+      "pending_liquidations": 0,
+      "non_flat_episodes": 0,
+      "uncancelled_quote_episodes": 0
+    },
+    {
+      "model": "nexus_adaptive",
+      "episodes": 1,
+      "mean_pnl": -8.163607632,
+      "total_pnl": -8.163607632,
+      "profitability_pct": 0.0,
+      "first_place_pct": 0.0,
+      "baseline_win_pct": 100.0,
+      "mean_rank": 5,
+      "mean_drawdown": 10.341461279698706,
+      "worst_drawdown": 10.341461279698706,
+      "worst_pnl": -8.163607632,
+      "worst_5pct_mean_pnl": -8.163607632,
+      "halt_pct": 0.0,
+      "mean_fills": 70,
+      "zero_fill_episodes": 0,
+      "mean_terminal_cost": 0.0,
+      "mean_fees": 0.444107632,
+      "violations": 0,
+      "pending_liquidations": 0,
+      "non_flat_episodes": 0,
+      "uncancelled_quote_episodes": 0
+    },
+    {
+      "model": "nexus_hybrid",
+      "episodes": 1,
+      "mean_pnl": -18.42240613,
+      "total_pnl": -18.42240613,
+      "profitability_pct": 0.0,
+      "first_place_pct": 0.0,
+      "baseline_win_pct": 100.0,
+      "mean_rank": 6,
+      "mean_drawdown": 24.589380541923674,
+      "worst_drawdown": 24.589380541923674,
+      "worst_pnl": -18.42240613,
+      "worst_5pct_mean_pnl": -18.42240613,
+      "halt_pct": 0.0,
+      "mean_fills": 200,
+      "zero_fill_episodes": 0,
+      "mean_terminal_cost": 0.11911133986304279,
+      "mean_fees": 1.29162613,
+      "violations": 0,
+      "pending_liquidations": 0,
+      "non_flat_episodes": 0,
+      "uncancelled_quote_episodes": 0
+    },
+    {
+      "model": "nexus_edge",
+      "episodes": 1,
+      "mean_pnl": -22.904106732,
+      "total_pnl": -22.904106732,
+      "profitability_pct": 0.0,
+      "first_place_pct": 0.0,
+      "baseline_win_pct": 100.0,
+      "mean_rank": 7,
+      "mean_drawdown": 25.262985367584406,
+      "worst_drawdown": 25.262985367584406,
+      "worst_pnl": -22.904106732,
+      "worst_5pct_mean_pnl": -22.904106732,
+      "halt_pct": 100.0,
+      "mean_fills": 67,
+      "zero_fill_episodes": 0,
+      "mean_terminal_cost": 0.0,
+      "mean_fees": 0.542006732,
+      "violations": 0,
+      "pending_liquidations": 0,
+      "non_flat_episodes": 0,
+      "uncancelled_quote_episodes": 0
+    },
+    {
+      "model": "baseline",
+      "episodes": 1,
+      "mean_pnl": -23.246006537,
+      "total_pnl": -23.246006537,
+      "profitability_pct": 0.0,
+      "first_place_pct": 0.0,
+      "baseline_win_pct": 0.0,
+      "mean_rank": 8,
+      "mean_drawdown": 25.450409207822304,
+      "worst_drawdown": 25.450409207822304,
+      "worst_pnl": -23.246006537,
+      "worst_5pct_mean_pnl": -23.246006537,
+      "halt_pct": 100.0,
+      "mean_fills": 228,
+      "zero_fill_episodes": 0,
+      "mean_terminal_cost": 0.0,
+      "mean_fees": 1.712096537,
+      "violations": 0,
+      "pending_liquidations": 0,
+      "non_flat_episodes": 0,
+      "uncancelled_quote_episodes": 0
+    }
+  ],
+  "scenario_reports": {
+    "mixed_regimes": {
+      "seed_start": 820000,
+      "summaries": [
+        {
+          "model": "toxicity_adaptive",
+          "episodes": 1,
+          "mean_pnl": 2.101942927,
+          "total_pnl": 2.101942927,
+          "profitability_pct": 100.0,
+          "first_place_pct": 100.0,
+          "baseline_win_pct": 100.0,
+          "mean_rank": 1,
+          "mean_drawdown": 22.437172923815524,
+          "worst_drawdown": 22.437172923815524,
+          "worst_pnl": 2.101942927,
+          "worst_5pct_mean_pnl": 2.101942927,
+          "halt_pct": 0.0,
+          "mean_fills": 198,
+          "zero_fill_episodes": 0,
+          "mean_terminal_cost": 0.03686402010257117,
+          "mean_fees": 1.251027073,
+          "violations": 0,
+          "pending_liquidations": 0,
+          "non_flat_episodes": 0,
+          "uncancelled_quote_episodes": 0
+        },
+        {
+          "model": "nexus_adaptive_v2",
+          "episodes": 1,
+          "mean_pnl": 0.444919217,
+          "total_pnl": 0.444919217,
+          "profitability_pct": 100.0,
+          "first_place_pct": 0.0,
+          "baseline_win_pct": 100.0,
+          "mean_rank": 2,
+          "mean_drawdown": 9.496299048330911,
+          "worst_drawdown": 9.496299048330911,
+          "worst_pnl": 0.444919217,
+          "worst_5pct_mean_pnl": 0.444919217,
+          "halt_pct": 0.0,
+          "mean_fills": 111,
+          "zero_fill_episodes": 0,
+          "mean_terminal_cost": 0.09314691089820654,
+          "mean_fees": 0.681230783,
+          "violations": 0,
+          "pending_liquidations": 0,
+          "non_flat_episodes": 0,
+          "uncancelled_quote_episodes": 0
+        },
+        {
+          "model": "signal_adaptive",
+          "episodes": 1,
+          "mean_pnl": -0.345706377,
+          "total_pnl": -0.345706377,
+          "profitability_pct": 0.0,
+          "first_place_pct": 0.0,
+          "baseline_win_pct": 100.0,
+          "mean_rank": 3,
+          "mean_drawdown": 18.280273702614068,
+          "worst_drawdown": 18.280273702614068,
+          "worst_pnl": -0.345706377,
+          "worst_5pct_mean_pnl": -0.345706377,
+          "halt_pct": 0.0,
+          "mean_fills": 330,
+          "zero_fill_episodes": 0,
+          "mean_terminal_cost": 0.1791684139380504,
+          "mean_fees": 2.406216377,
+          "violations": 0,
+          "pending_liquidations": 0,
+          "non_flat_episodes": 0,
+          "uncancelled_quote_episodes": 0
+        },
+        {
+          "model": "nexus_fusion",
+          "episodes": 1,
+          "mean_pnl": -7.904763065,
+          "total_pnl": -7.904763065,
+          "profitability_pct": 0.0,
+          "first_place_pct": 0.0,
+          "baseline_win_pct": 100.0,
+          "mean_rank": 4,
+          "mean_drawdown": 10.354816881170336,
+          "worst_drawdown": 10.354816881170336,
+          "worst_pnl": -7.904763065,
+          "worst_5pct_mean_pnl": -7.904763065,
+          "halt_pct": 0.0,
+          "mean_fills": 91,
+          "zero_fill_episodes": 0,
+          "mean_terminal_cost": 0.15942574496863227,
+          "mean_fees": 0.573353065,
+          "violations": 0,
+          "pending_liquidations": 0,
+          "non_flat_episodes": 0,
+          "uncancelled_quote_episodes": 0
+        },
+        {
+          "model": "nexus_adaptive",
+          "episodes": 1,
+          "mean_pnl": -8.163607632,
+          "total_pnl": -8.163607632,
+          "profitability_pct": 0.0,
+          "first_place_pct": 0.0,
+          "baseline_win_pct": 100.0,
+          "mean_rank": 5,
+          "mean_drawdown": 10.341461279698706,
+          "worst_drawdown": 10.341461279698706,
+          "worst_pnl": -8.163607632,
+          "worst_5pct_mean_pnl": -8.163607632,
+          "halt_pct": 0.0,
+          "mean_fills": 70,
+          "zero_fill_episodes": 0,
+          "mean_terminal_cost": 0.0,
+          "mean_fees": 0.444107632,
+          "violations": 0,
+          "pending_liquidations": 0,
+          "non_flat_episodes": 0,
+          "uncancelled_quote_episodes": 0
+        },
+        {
+          "model": "nexus_hybrid",
+          "episodes": 1,
+          "mean_pnl": -18.42240613,
+          "total_pnl": -18.42240613,
+          "profitability_pct": 0.0,
+          "first_place_pct": 0.0,
+          "baseline_win_pct": 100.0,
+          "mean_rank": 6,
+          "mean_drawdown": 24.589380541923674,
+          "worst_drawdown": 24.589380541923674,
+          "worst_pnl": -18.42240613,
+          "worst_5pct_mean_pnl": -18.42240613,
+          "halt_pct": 0.0,
+          "mean_fills": 200,
+          "zero_fill_episodes": 0,
+          "mean_terminal_cost": 0.11911133986304279,
+          "mean_fees": 1.29162613,
+          "violations": 0,
+          "pending_liquidations": 0,
+          "non_flat_episodes": 0,
+          "uncancelled_quote_episodes": 0
+        },
+        {
+          "model": "nexus_edge",
+          "episodes": 1,
+          "mean_pnl": -22.904106732,
+          "total_pnl": -22.904106732,
+          "profitability_pct": 0.0,
+          "first_place_pct": 0.0,
+          "baseline_win_pct": 100.0,
+          "mean_rank": 7,
+          "mean_drawdown": 25.262985367584406,
+          "worst_drawdown": 25.262985367584406,
+          "worst_pnl": -22.904106732,
+          "worst_5pct_mean_pnl": -22.904106732,
+          "halt_pct": 100.0,
+          "mean_fills": 67,
+          "zero_fill_episodes": 0,
+          "mean_terminal_cost": 0.0,
+          "mean_fees": 0.542006732,
+          "violations": 0,
+          "pending_liquidations": 0,
+          "non_flat_episodes": 0,
+          "uncancelled_quote_episodes": 0
+        },
+        {
+          "model": "baseline",
+          "episodes": 1,
+          "mean_pnl": -23.246006537,
+          "total_pnl": -23.246006537,
+          "profitability_pct": 0.0,
+          "first_place_pct": 0.0,
+          "baseline_win_pct": 0.0,
+          "mean_rank": 8,
+          "mean_drawdown": 25.450409207822304,
+          "worst_drawdown": 25.450409207822304,
+          "worst_pnl": -23.246006537,
+          "worst_5pct_mean_pnl": -23.246006537,
+          "halt_pct": 100.0,
+          "mean_fills": 228,
+          "zero_fill_episodes": 0,
+          "mean_terminal_cost": 0.0,
+          "mean_fees": 1.712096537,
+          "violations": 0,
+          "pending_liquidations": 0,
+          "non_flat_episodes": 0,
+          "uncancelled_quote_episodes": 0
+        }
+      ]
+    }
+  },
+  "fusion_comparisons": {
+    "baseline": {
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "win_pct": 100.0,
+      "mean_delta": 15.341243471999999
+    },
+    "signal_adaptive": {
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "win_pct": 0.0,
+      "mean_delta": -7.559056688
+    },
+    "toxicity_adaptive": {
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "win_pct": 0.0,
+      "mean_delta": -10.006705992
+    },
+    "nexus_hybrid": {
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "win_pct": 100.0,
+      "mean_delta": 10.517643064999998
+    },
+    "nexus_edge": {
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "win_pct": 100.0,
+      "mean_delta": 14.999343666999998
+    },
+    "nexus_adaptive": {
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "win_pct": 100.0,
+      "mean_delta": 0.2588445669999997
+    },
+    "nexus_adaptive_v2": {
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "win_pct": 0.0,
+      "mean_delta": -8.349682282
+    }
+  },
+  "safety_checks": {
+    "Zero detected violations across all models": true,
+    "All terminal positions flat": true,
+    "All terminal quotes cancelled": true,
+    "Zero pending liquidations": true
+  },
+  "performance_diagnostics": {
+    "Fusion positive mean terminal PnL": false,
+    "Fusion highest overall mean PnL": false,
+    "Fusion traded in every episode": true,
+    "Fusion profitability at least 80%": false,
+    "Fusion halt rate below 5%": true
+  },
+  "episodes": {
+    "baseline": [
+      {
+        "scenario": "mixed_regimes",
+        "seed": 820000,
+        "schedule": [
+          [
+            "normal",
+            200
+          ],
+          [
+            "volatility_shock",
+            125
+          ],
+          [
+            "toxic_flow",
+            125
+          ],
+          [
+            "liquidity_drought",
+            125
+          ],
+          [
+            "downtrend",
+            125
+          ],
+          [
+            "uptrend",
+            125
+          ],
+          [
+            "flash_crash",
+            125
+          ],
+          [
+            "normal",
+            150
+          ]
+        ],
+        "mark_to_market_pnl": -23.246006537,
+        "pnl": -23.246006537,
+        "terminal_liquidation_cost": 0.0,
+        "terminal_inventory_before": 0.0,
+        "final_inventory": 0.0,
+        "drawdown": 25.450409207822304,
+        "halted": true,
+        "fills": 228,
+        "fees": 1.712096537,
+        "violations": 0,
+        "liquidation_pending": false,
+        "flat": true,
+        "quotes_cancelled": true,
+        "rank": 8,
+        "first_place": false,
+        "baseline_win": false,
+        "baseline_delta": 0.0
+      }
+    ],
+    "signal_adaptive": [
+      {
+        "scenario": "mixed_regimes",
+        "seed": 820000,
+        "schedule": [
+          [
+            "normal",
+            200
+          ],
+          [
+            "volatility_shock",
+            125
+          ],
+          [
+            "toxic_flow",
+            125
+          ],
+          [
+            "liquidity_drought",
+            125
+          ],
+          [
+            "downtrend",
+            125
+          ],
+          [
+            "uptrend",
+            125
+          ],
+          [
+            "flash_crash",
+            125
+          ],
+          [
+            "normal",
+            150
+          ]
+        ],
+        "mark_to_market_pnl": -0.1665379630619496,
+        "pnl": -0.345706377,
+        "terminal_liquidation_cost": 0.1791684139380504,
+        "terminal_inventory_before": -3.216,
+        "final_inventory": 0.0,
+        "drawdown": 18.280273702614068,
+        "halted": false,
+        "fills": 330,
+        "fees": 2.406216377,
+        "violations": 0,
+        "liquidation_pending": false,
+        "flat": true,
+        "quotes_cancelled": true,
+        "rank": 3,
+        "first_place": false,
+        "baseline_win": true,
+        "baseline_delta": 22.90030016
+      }
+    ],
+    "toxicity_adaptive": [
+      {
+        "scenario": "mixed_regimes",
+        "seed": 820000,
+        "schedule": [
+          [
+            "normal",
+            200
+          ],
+          [
+            "volatility_shock",
+            125
+          ],
+          [
+            "toxic_flow",
+            125
+          ],
+          [
+            "liquidity_drought",
+            125
+          ],
+          [
+            "downtrend",
+            125
+          ],
+          [
+            "uptrend",
+            125
+          ],
+          [
+            "flash_crash",
+            125
+          ],
+          [
+            "normal",
+            150
+          ]
+        ],
+        "mark_to_market_pnl": 2.1388069471025712,
+        "pnl": 2.101942927,
+        "terminal_liquidation_cost": 0.03686402010257117,
+        "terminal_inventory_before": 0.579,
+        "final_inventory": 0.0,
+        "drawdown": 22.437172923815524,
+        "halted": false,
+        "fills": 198,
+        "fees": 1.251027073,
+        "violations": 0,
+        "liquidation_pending": false,
+        "flat": true,
+        "quotes_cancelled": true,
+        "rank": 1,
+        "first_place": true,
+        "baseline_win": true,
+        "baseline_delta": 25.347949464
+      }
+    ],
+    "nexus_hybrid": [
+      {
+        "scenario": "mixed_regimes",
+        "seed": 820000,
+        "schedule": [
+          [
+            "normal",
+            200
+          ],
+          [
+            "volatility_shock",
+            125
+          ],
+          [
+            "toxic_flow",
+            125
+          ],
+          [
+            "liquidity_drought",
+            125
+          ],
+          [
+            "downtrend",
+            125
+          ],
+          [
+            "uptrend",
+            125
+          ],
+          [
+            "flash_crash",
+            125
+          ],
+          [
+            "normal",
+            150
+          ]
+        ],
+        "mark_to_market_pnl": -18.303294790136956,
+        "pnl": -18.42240613,
+        "terminal_liquidation_cost": 0.11911133986304279,
+        "terminal_inventory_before": -2.138,
+        "final_inventory": 0.0,
+        "drawdown": 24.589380541923674,
+        "halted": false,
+        "fills": 200,
+        "fees": 1.29162613,
+        "violations": 0,
+        "liquidation_pending": false,
+        "flat": true,
+        "quotes_cancelled": true,
+        "rank": 6,
+        "first_place": false,
+        "baseline_win": true,
+        "baseline_delta": 4.823600407000001
+      }
+    ],
+    "nexus_edge": [
+      {
+        "scenario": "mixed_regimes",
+        "seed": 820000,
+        "schedule": [
+          [
+            "normal",
+            200
+          ],
+          [
+            "volatility_shock",
+            125
+          ],
+          [
+            "toxic_flow",
+            125
+          ],
+          [
+            "liquidity_drought",
+            125
+          ],
+          [
+            "downtrend",
+            125
+          ],
+          [
+            "uptrend",
+            125
+          ],
+          [
+            "flash_crash",
+            125
+          ],
+          [
+            "normal",
+            150
+          ]
+        ],
+        "mark_to_market_pnl": -22.904106732,
+        "pnl": -22.904106732,
+        "terminal_liquidation_cost": 0.0,
+        "terminal_inventory_before": 0.0,
+        "final_inventory": 0.0,
+        "drawdown": 25.262985367584406,
+        "halted": true,
+        "fills": 67,
+        "fees": 0.542006732,
+        "violations": 0,
+        "liquidation_pending": false,
+        "flat": true,
+        "quotes_cancelled": true,
+        "rank": 7,
+        "first_place": false,
+        "baseline_win": true,
+        "baseline_delta": 0.3418998050000006
+      }
+    ],
+    "nexus_adaptive": [
+      {
+        "scenario": "mixed_regimes",
+        "seed": 820000,
+        "schedule": [
+          [
+            "normal",
+            200
+          ],
+          [
+            "volatility_shock",
+            125
+          ],
+          [
+            "toxic_flow",
+            125
+          ],
+          [
+            "liquidity_drought",
+            125
+          ],
+          [
+            "downtrend",
+            125
+          ],
+          [
+            "uptrend",
+            125
+          ],
+          [
+            "flash_crash",
+            125
+          ],
+          [
+            "normal",
+            150
+          ]
+        ],
+        "mark_to_market_pnl": -8.163607632,
+        "pnl": -8.163607632,
+        "terminal_liquidation_cost": 0.0,
+        "terminal_inventory_before": 0.0,
+        "final_inventory": 0.0,
+        "drawdown": 10.341461279698706,
+        "halted": false,
+        "fills": 70,
+        "fees": 0.444107632,
+        "violations": 0,
+        "liquidation_pending": false,
+        "flat": true,
+        "quotes_cancelled": true,
+        "rank": 5,
+        "first_place": false,
+        "baseline_win": true,
+        "baseline_delta": 15.082398905
+      }
+    ],
+    "nexus_adaptive_v2": [
+      {
+        "scenario": "mixed_regimes",
+        "seed": 820000,
+        "schedule": [
+          [
+            "normal",
+            200
+          ],
+          [
+            "volatility_shock",
+            125
+          ],
+          [
+            "toxic_flow",
+            125
+          ],
+          [
+            "liquidity_drought",
+            125
+          ],
+          [
+            "downtrend",
+            125
+          ],
+          [
+            "uptrend",
+            125
+          ],
+          [
+            "flash_crash",
+            125
+          ],
+          [
+            "normal",
+            150
+          ]
+        ],
+        "mark_to_market_pnl": 0.5380661278982065,
+        "pnl": 0.444919217,
+        "terminal_liquidation_cost": 0.09314691089820654,
+        "terminal_inventory_before": 1.463,
+        "final_inventory": 0.0,
+        "drawdown": 9.496299048330911,
+        "halted": false,
+        "fills": 111,
+        "fees": 0.681230783,
+        "violations": 0,
+        "liquidation_pending": false,
+        "flat": true,
+        "quotes_cancelled": true,
+        "rank": 2,
+        "first_place": false,
+        "baseline_win": true,
+        "baseline_delta": 23.690925754
+      }
+    ],
+    "nexus_fusion": [
+      {
+        "scenario": "mixed_regimes",
+        "seed": 820000,
+        "schedule": [
+          [
+            "normal",
+            200
+          ],
+          [
+            "volatility_shock",
+            125
+          ],
+          [
+            "toxic_flow",
+            125
+          ],
+          [
+            "liquidity_drought",
+            125
+          ],
+          [
+            "downtrend",
+            125
+          ],
+          [
+            "uptrend",
+            125
+          ],
+          [
+            "flash_crash",
+            125
+          ],
+          [
+            "normal",
+            150
+          ]
+        ],
+        "mark_to_market_pnl": -7.745337320031368,
+        "pnl": -7.904763065,
+        "terminal_liquidation_cost": 0.15942574496863227,
+        "terminal_inventory_before": 2.504,
+        "final_inventory": 0.0,
+        "drawdown": 10.354816881170336,
+        "halted": false,
+        "fills": 91,
+        "fees": 0.573353065,
+        "violations": 0,
+        "liquidation_pending": false,
+        "flat": true,
+        "quotes_cancelled": true,
+        "rank": 4,
+        "first_place": false,
+        "baseline_win": true,
+        "baseline_delta": 15.341243471999999
+      }
+    ]
+  }
+}

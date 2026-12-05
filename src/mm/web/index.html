@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="NEXUS-MM Adversarial Market Making Arena">
+    <title>NEXUS-MM | Competitive Trading Arena</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">N</div>
+        <div>
+            <h1>NEXUS-MM</h1>
+            <p>ADVERSARIAL TRADING ARENA</p>
+        </div>
+    </div>
+
+    <div class="header-status">
+        <span class="simulation-badge">SIMULATION ONLY</span>
+        <span id="connection-status" class="status-badge">
+            Connecting...
+        </span>
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <!-- INTRODUCTION -->
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">YUBI ENGINEERING CAMPUS CHALLENGE</p>
+
+            <h2>Intelligence under market pressure.</h2>
+
+            <p class="muted">
+                Eight competing strategies. One shared market.
+                Adaptive quoting, expected-edge optimization
+                and adversarial risk protection.
+            </p>
+        </div>
+
+        <div class="problem-badge">
+            PROBLEM 03 / MARKET MAKING
+        </div>
+    </section>
+
+    <!-- VERIFIED BENCHMARK EVIDENCE -->
+
+    <section class="panel benchmark-panel">
+
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">EMPIRICAL VALIDATION</p>
+                <h2>Verified Benchmark Results</h2>
+                <p class="muted">
+                    Historical synthetic experiments using
+                    frozen strategy configurations.
+                    These are not live session results.
+                </p>
+            </div>
+
+            <span class="status-badge">INDEPENDENT HOLDOUT</span>
+        </div>
+
+        <div class="kpi-grid benchmark-grid">
+
+            <article class="kpi-card">
+                <p class="kpi-label">FUSION PROFITABILITY</p>
+                <h2 class="positive">98.0%</h2>
+                <p class="muted">490 of 500 holdout episodes</p>
+            </article>
+
+            <article class="kpi-card">
+                <p class="kpi-label">HOLDOUT MEAN PNL</p>
+                <h2 class="positive">+$5.20</h2>
+                <p class="muted">Highest mean among eight strategies</p>
+            </article>
+
+            <article class="kpi-card">
+                <p class="kpi-label">HOLDOUT TOTAL PNL</p>
+                <h2 class="positive">+$2,599.10</h2>
+                <p class="muted">500 independent market episodes</p>
+            </article>
+
+            <article class="kpi-card">
+                <p class="kpi-label">HOLDOUT MEAN DRAWDOWN</p>
+                <h2>$1.82</h2>
+                <p class="muted">Zero risk-triggered halts</p>
+            </article>
+
+            <article class="kpi-card">
+                <p class="kpi-label">ROBUSTNESS PROFITABILITY</p>
+                <h2 class="positive">89.4%</h2>
+                <p class="muted">160 episodes across eight scenarios</p>
+            </article>
+
+            <article class="kpi-card">
+                <p class="kpi-label">ROBUSTNESS SAFETY</p>
+                <h2 class="positive">4 / 4</h2>
+                <p class="muted">All mandatory safety checks passed</p>
+            </article>
+
+        </div>
+
+        <div class="guide-grid">
+
+            <article class="guide-card">
+                <p class="eyebrow">ADVERSARIAL FLAGSHIP</p>
+                <h3>NEXUS Fusion</h3>
+
+                <p class="muted">
+                    Combines expected net-edge optimization,
+                    adaptive market-risk estimation,
+                    inventory control and defensive quoting.
+                </p>
+
+                <p class="positive">
+                    +$8.82 mean terminal PnL in robustness testing.
+                </p>
+
+                <p class="muted">
+                    Lowest mean drawdown and highest profitability
+                    among the eight tested strategies in that experiment.
+                </p>
+            </article>
+
+            <article class="guide-card">
+                <p class="eyebrow">DIRECTIONAL ALTERNATIVE</p>
+                <h3>NEXUS Hybrid</h3>
+
+                <p class="muted">
+                    Combines directional market signals with
+                    inventory-aware and toxicity-aware quoting.
+                </p>
+
+                <p class="positive">
+                    +$15.59 mean terminal PnL in robustness testing.
+                </p>
+
+                <p class="muted">
+                    Highest overall mean profit in the eight-scenario
+                    experiment, with higher average drawdown.
+                </p>
+            </article>
+
+            <article class="guide-card">
+                <p class="eyebrow">SAFETY EVIDENCE</p>
+                <h3>Terminal Liquidation</h3>
+
+                <p class="positive">
+                    1,280 strategy episodes closed.
+                </p>
+
+                <p class="muted">
+                    All terminal inventories flat,
+                    all active quotes cancelled,
+                    zero pending liquidations and
+                    zero detected invariant violations.
+                </p>
+            </article>
+
+        </div>
+
+        <p class="muted">
+            Holdout: seeds 110000-110499, 1,100 events per episode,
+            mark-to-market PnL after execution fees.
+            Robustness: 20 seeds per scenario, eight scenarios,
+            terminal liquidation included.
+            Fusion is not the highest-profit strategy in every regime.
+        </p>
+
+    </section>
+
+    <!-- QUICK START -->
+
+    <section class="panel" id="beginner-guide">
+
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">QUICK START</p>
+                <h2>How does this arena work?</h2>
+            </div>
+        </div>
+
+        <p class="muted">
+            Eight automated market makers independently trade
+            against the same synthetic market events.
+            Each maintains its own cash, inventory, quotes
+            and risk controls.
+        </p>
+
+        <div class="guide-grid">
+
+            <div class="guide-card">
+                <h3>01. Run an experiment</h3>
+                <p class="muted">
+                    Run 500 Events for a normal market experiment,
+                    or Run Full Experiment for an automatic
+                    1,100-event adversarial test.
+                </p>
+            </div>
+
+            <div class="guide-card">
+                <h3>02. Attack the strategies</h3>
+                <p class="muted">
+                    Inject toxic flow, volatility shocks,
+                    liquidity shortages, trends or a flash crash.
+                </p>
+            </div>
+
+            <div class="guide-card">
+                <h3>03. Compare and inspect</h3>
+                <p class="muted">
+                    Compare all eight strategies by net PnL,
+                    drawdown, inventory and execution activity.
+                    Inspect Fusion's quoting and risk decisions.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SIMULATION CONTROLS -->
+
+    <section class="panel control-panel">
+
+        <div class="controls">
+
+            <div class="control-group">
+                <label for="seed-input">Market seed</label>
+                <input id="seed-input"
+                       type="number"
+                       value="42"
+                       step="1">
+            </div>
+
+            <div class="control-group">
+                <label for="speed-select">Simulation speed</label>
+
+                <select id="speed-select">
+                    <option value="1">1 step / tick</option>
+                    <option value="5" selected>5 steps / tick</option>
+                    <option value="20">20 steps / tick</option>
+                    <option value="50">50 steps / tick</option>
+                </select>
+            </div>
+
+            <div class="control-actions">
+
+                <button id="start-btn"
+                        class="btn btn-primary"
+                        type="button">Start</button>
+
+                <button id="run-500-btn"
+                        class="btn btn-primary"
+                        type="button">Run 500 Events</button>
+
+                <button id="experiment-btn"
+                        class="btn btn-secondary"
+                        type="button">Run Full Experiment</button>
+
+                <button id="pause-btn"
+                        class="btn btn-secondary"
+                        type="button">Pause</button>
+
+                <button id="step-btn"
+                        class="btn btn-secondary"
+                        type="button">Step +1</button>
+
+                <button id="reset-btn"
+                        class="btn btn-secondary"
+                        type="button">Reset</button>
+
+                <button id="stop-btn"
+                        class="btn btn-danger"
+                        type="button">Emergency Stop</button>
+
+            </div>
+
+            <span id="arena-status" class="status-badge">
+                READY
+            </span>
+
+        </div>
+
+        <p class="muted">
+            Start runs continuously. Pause freezes the simulation.
+            Reset discards the current session and starts a fresh one.
+            Emergency Stop cancels all simulated orders and
+            closes remaining simulated positions.
+        </p>
+
+    </section>
+
+    <div id="error-banner"
+         class="error-banner"
+         role="alert"
+         hidden>
+    </div>
+
+    <!-- AUTOMATIC EXPERIMENT -->
+
+    <section class="panel" id="experiment-panel">
+
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">AUTOMATED EVALUATION</p>
+                <h2>Experiment Progress</h2>
+            </div>
+        </div>
+
+        <div class="experiment-stages">
+
+            <div class="experiment-stage">
+                <span class="muted">STAGE 01</span>
+                <h3>Normal Market</h3>
+                <p>500 events</p>
+            </div>
+
+            <div class="experiment-stage">
+                <span class="muted">STAGE 02</span>
+                <h3>Toxic Order Flow</h3>
+                <p>500 events</p>
+            </div>
+
+            <div class="experiment-stage">
+                <span class="muted">STAGE 03</span>
+                <h3>Flash Crash</h3>
+                <p>100 events</p>
+            </div>
+
+        </div>
+
+        <p id="experiment-status" role="status">
+            Ready to begin an experiment.
+        </p>
+
+        <progress id="experiment-progress"
+                  value="0"
+                  max="1100">
+        </progress>
+
+        <p id="experiment-result" class="muted">
+            Experiment results will appear here.
+        </p>
+
+        <p class="muted">
+            Automatic experiments pause at completion.
+            Remaining inventory is marked to market.
+            Emergency Stop closes remaining positions
+            using the synthetic liquidation model.
+        </p>
+
+    </section>
+
+    <!-- LIVE KEY PERFORMANCE INDICATORS -->
+
+    <section class="kpi-grid">
+
+        <article class="kpi-card">
+            <p class="kpi-label">MARKET PRICE</p>
+            <h2 id="market-price">--</h2>
+            <p id="market-spread" class="muted">Spread: --</p>
+        </article>
+
+        <article class="kpi-card">
+            <p class="kpi-label">FUSION NET PNL</p>
+            <h2 id="hybrid-pnl">--</h2>
+            <p class="muted">Live PnL after transaction fees</p>
+        </article>
+
+        <article class="kpi-card">
+            <p class="kpi-label">FUSION EQUITY</p>
+            <h2 id="hybrid-equity">--</h2>
+            <p class="muted">Cash plus inventory value</p>
+        </article>
+
+        <article class="kpi-card">
+            <p class="kpi-label">FUSION INVENTORY</p>
+            <h2 id="hybrid-inventory">--</h2>
+            <p class="muted">Maximum exposure: +/-10 units</p>
+        </article>
+
+        <article class="kpi-card">
+            <p class="kpi-label">MARKET EVENTS</p>
+            <h2 id="market-steps">0</h2>
+            <p id="active-seed" class="muted">Seed: 42</p>
+        </article>
+
+        <article class="kpi-card">
+            <p class="kpi-label">INVARIANT VIOLATIONS</p>
+            <h2 id="total-violations">--</h2>
+            <p class="muted">Detected across all eight strategies</p>
+        </article>
+
+    </section>
+
+    <!-- MARKET CHART AND ORDER BOOK -->
+
+    <section class="main-grid">
+
+        <article class="panel market-panel">
+
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">MARKET INTELLIGENCE</p>
+                    <h2>Live Market &amp; Fusion Executions</h2>
+                </div>
+
+                <span id="market-regime" class="status-badge">
+                    NORMAL
+                </span>
+            </div>
+
+            <div class="chart-legend">
+                <span>
+                    <span class="legend-dot blue"></span>
+                    Market price
+                </span>
+
+                <span>
+                    <span class="legend-dot green"></span>
+                    Fusion buy
+                </span>
+
+                <span>
+                    <span class="legend-dot red"></span>
+                    Fusion sell
+                </span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="market-chart"
+                        aria-label="Market price and Fusion executions">
+                </canvas>
+            </div>
+
+            <p id="chart-range" class="muted">
+                Waiting for market data
+            </p>
+
+            <p class="muted">
+                Blue represents observed market prices.
+                Green and red markers represent Fusion's
+                simulated buy and sell executions.
+            </p>
+
+        </article>
+
+        <article class="panel orderbook-panel">
+
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">MARKET MICROSTRUCTURE</p>
+                    <h2>Order Book</h2>
+                </div>
+            </div>
+
+            <h3>External Market</h3>
+
+            <table class="orderbook-table">
+                <thead>
+                    <tr>
+                        <th>SIDE</th>
+                        <th>PRICE</th>
+                        <th>SIZE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr class="ask-row">
+                        <td class="sell">ASK</td>
+                        <td id="market-ask">--</td>
+                        <td id="market-ask-size">--</td>
+                    </tr>
+
+                    <tr class="bid-row">
+                        <td class="buy">BID</td>
+                        <td id="market-bid">--</td>
+                        <td id="market-bid-size">--</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Fusion Active Quotes</h3>
+
+            <table class="orderbook-table">
+                <thead>
+                    <tr>
+                        <th>SIDE</th>
+                        <th>PRICE</th>
+                        <th>SIZE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr class="ask-row">
+                        <td class="sell">SELL</td>
+                        <td id="quote-ask">--</td>
+                        <td id="quote-ask-size">--</td>
+                    </tr>
+
+                    <tr class="bid-row">
+                        <td class="buy">BUY</td>
+                        <td id="quote-bid">--</td>
+                        <td id="quote-bid-size">--</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="metric-list">
+
+                <div class="metric-row">
+                    <span>Cash balance</span>
+                    <strong id="cash-balance">--</strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Transaction fees</span>
+                    <strong id="total-fees">--</strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Execution fills</span>
+                    <strong id="fill-count">0</strong>
+                </div>
+
+            </div>
+
+            <p class="muted">
+                The external order book represents the last
+                observed market snapshot.
+                Active quotes may be absent during defensive
+                or halted conditions.
+            </p>
+
+        </article>
+
+    </section>
+
+    <!-- ATTACK LABORATORY -->
+
+    <section class="panel attack-panel">
+
+        <div class="panel-header">
+
+            <div>
+                <p class="eyebrow">INTERACTIVE STRESS TESTING</p>
+                <h2>Adversarial Attack Laboratory</h2>
+
+                <p class="muted">
+                    Inject synthetic market conditions.
+                    Every strategy receives identical market events.
+                </p>
+            </div>
+
+            <div class="control-group">
+                <label for="attack-duration">
+                    Attack duration (steps)
+                </label>
+
+                <input id="attack-duration"
+                       type="number"
+                       min="1"
+                       max="10000"
+                       value="250">
+            </div>
+
+        </div>
+
+        <div class="attack-grid">
+
+            <button class="attack-card"
+                    data-attack="normal"
+                    type="button">
+                <span class="attack-icon">~</span>
+                <strong>Normal Market</strong>
+                <span>Restore standard trading conditions</span>
+            </button>
+
+            <button class="attack-card"
+                    data-attack="toxic_flow"
+                    type="button">
+                <span class="attack-icon">!</span>
+                <strong>Toxic Order Flow</strong>
+                <span>Informed trades create adverse selection</span>
+            </button>
+
+            <button class="attack-card"
+                    data-attack="volatility_shock"
+                    type="button">
+                <span class="attack-icon">V</span>
+                <strong>Volatility Shock</strong>
+                <span>Rapid and unpredictable price fluctuations</span>
+            </button>
+
+            <button class="attack-card"
+                    data-attack="liquidity_drought"
+                    type="button">
+                <span class="attack-icon">L</span>
+                <strong>Liquidity Drought</strong>
+                <span>Reduced market depth and wider spreads</span>
+            </button>
+
+            <button class="attack-card"
+                    data-attack="uptrend"
+                    type="button">
+                <span class="attack-icon">&#8593;</span>
+                <strong>Bull Trend</strong>
+                <span>Sustained upward price movement</span>
+            </button>
+
+            <button class="attack-card"
+                    data-attack="downtrend"
+                    type="button">
+                <span class="attack-icon">&#8595;</span>
+                <strong>Bear Trend</strong>
+                <span>Sustained downward price movement</span>
+            </button>
+
+            <button class="attack-card danger"
+                    data-attack="flash_crash"
+                    type="button">
+                <span class="attack-icon">!</span>
+                <strong>Flash Crash</strong>
+                <span>Sudden eight-unit downward price shock</span>
+            </button>
+
+        </div>
+
+        <div class="attack-status">
+
+            <span>
+                Active condition:
+                <strong id="active-attack">NORMAL</strong>
+            </span>
+
+            <span>
+                Remaining steps:
+                <strong id="attack-remaining">0</strong>
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- EIGHT-STRATEGY EQUITY COMPARISON -->
+
+    <section class="panel equity-panel">
+
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">STRATEGY PERFORMANCE</p>
+                <h2>Eight-Strategy Equity Comparison</h2>
+            </div>
+        </div>
+
+        <div class="chart-legend" id="equity-legend">
+
+            <span>
+                <span class="legend-dot gray"></span>
+                Classic Baseline
+            </span>
+
+            <span>
+                <span class="legend-dot blue"></span>
+                Signal Adaptive
+            </span>
+
+            <span>
+                <span class="legend-dot purple"></span>
+                Toxicity Adaptive
+            </span>
+
+            <span>
+                <span class="legend-dot hybrid"></span>
+                NEXUS Hybrid
+            </span>
+
+            <span>
+                <span class="legend-dot gold"></span>
+                NEXUS Edge
+            </span>
+
+            <span>
+                <span class="legend-dot orange"></span>
+                Adaptive V1
+            </span>
+
+            <span>
+                <span class="legend-dot pink"></span>
+                Adaptive V2
+            </span>
+
+            <span>
+                <span class="legend-dot green"></span>
+                NEXUS Fusion
+            </span>
+
+        </div>
+
+        <div class="chart-container">
+            <canvas id="equity-chart"
+                    aria-label="Eight-strategy portfolio equity comparison">
+            </canvas>
+        </div>
+
+        <p class="muted">
+            All strategies start with identical capital.
+            Equity includes marked-to-market inventory
+            and accumulated transaction fees.
+        </p>
+
+    </section>
+
+    <!-- LIVE LEADERBOARD -->
+
+    <section class="panel leaderboard-panel">
+
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">COMPETITIVE EVALUATION</p>
+                <h2>Live Strategy Leaderboard</h2>
+
+                <p class="muted">
+                    Ranked by current net PnL.
+                    No strategy receives a predetermined ranking.
+                </p>
+            </div>
+
+            <span class="status-badge">8 STRATEGIES</span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="leaderboard-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>STRATEGY</th>
+                        <th>NET PNL</th>
+                        <th>MAX DRAWDOWN</th>
+                        <th>INVENTORY</th>
+                        <th>FILLS</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leaderboard-body">
+                    <tr>
+                        <td colspan="7">
+                            Waiting for simulation
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="metric-list">
+
+            <div class="metric-row">
+                <span>Fusion vs Classic Baseline PnL</span>
+                <strong id="baseline-delta">--</strong>
+            </div>
+
+            <div class="metric-row">
+                <span>Fusion maximum drawdown</span>
+                <strong id="hybrid-drawdown">--</strong>
+            </div>
+
+        </div>
+
+        <p class="muted">
+            Drawdown measures the largest decline from
+            previously achieved portfolio equity.
+            Higher profit does not necessarily mean lower risk.
+        </p>
+
+    </section>
+
+    <!-- STRATEGY ARCHITECTURES -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">UNDERSTANDING THE ALGORITHMS</p>
+                <h2>Eight Strategies. Different Defenses.</h2>
+            </div>
+        </div>
+
+        <div class="strategy-grid">
+
+            <article class="strategy-card">
+                <h3>01. Classic Baseline</h3>
+                <p class="muted">
+                    Inventory-aware market making without
+                    directional signals or toxicity adaptation.
+                    Common hard risk controls remain enabled.
+                </p>
+            </article>
+
+            <article class="strategy-card">
+                <h3>02. Signal Adaptive</h3>
+                <p class="muted">
+                    Adjusts quotes using momentum,
+                    microprice and order flow information.
+                </p>
+            </article>
+
+            <article class="strategy-card">
+                <h3>03. Toxicity Adaptive</h3>
+                <p class="muted">
+                    Adjusts spread and order size using
+                    detected adverse trading conditions.
+                </p>
+            </article>
+
+            <article class="strategy-card">
+                <h3>04. NEXUS Hybrid</h3>
+                <p class="muted">
+                    Combines directional signals,
+                    inventory management and toxicity protection.
+                    Strong directional market performance.
+                </p>
+            </article>
+
+            <article class="strategy-card">
+                <h3>05. NEXUS Edge</h3>
+                <p class="muted">
+                    Searches candidate quotes using estimated
+                    execution likelihood, net edge, fees
+                    and inventory costs.
+                </p>
+            </article>
+
+            <article class="strategy-card">
+                <h3>06. Adaptive V1</h3>
+                <p class="muted">
+                    Switches between profit, balanced
+                    and defensive behavior using market
+                    and portfolio risk estimates.
+                </p>
+            </article>
+
+            <article class="strategy-card">
+                <h3>07. Adaptive V2</h3>
+                <p class="muted">
+                    Adds volatility-regime detection,
+                    profit protection and controlled
+                    recovery after defensive periods.
+                </p>
+            </article>
+
+            <article class="strategy-card flagship-card">
+                <p class="eyebrow">FLAGSHIP</p>
+                <h3>08. NEXUS Fusion</h3>
+                <p class="muted">
+                    Combines adaptive regime protection
+                    with constrained expected-edge optimization.
+                    Prioritizes consistent adversarial performance.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- DECISION INSPECTOR AND TOXICITY -->
+
+    <section class="main-grid">
+
+        <article class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">EXPLAINABLE INTELLIGENCE</p>
+                    <h2>Fusion Decision Inspector</h2>
+                </div>
+
+                <span id="decision-mode" class="status-badge">
+                    READY
+                </span>
+            </div>
+
+            <div class="decision-reason" id="decision-reason">
+                Waiting for market observations.
+            </div>
+
+            <div class="metric-list">
+
+                <div class="metric-row">
+                    <span>Reservation price</span>
+                    <strong id="reservation-price">--</strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Half spread</span>
+                    <strong id="half-spread">--</strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Inventory adjustment</span>
+                    <strong id="inventory-shift">--</strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Signal adjustment</span>
+                    <strong id="signal-shift">--</strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Estimated volatility</span>
+                    <strong id="volatility-value">--</strong>
+                </div>
+
+                <div class="metric-row">
+                    <span>Smoothed order flow imbalance</span>
+                    <strong id="ofi-value">--</strong>
+                </div>
+
+            </div>
+
+            <p class="muted">
+                Quote intent is evaluated by the shared risk manager
+                before execution. The displayed decision status
+                summarizes observable quoting and risk behavior.
+            </p>
+
+        </article>
+
+        <article class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">ADVERSARIAL DEFENSE</p>
+                    <h2>Fusion Toxicity Monitor</h2>
+                </div>
+            </div>
+
+            <div class="toxicity-item">
+
+                <div class="metric-row">
+                    <span>Combined toxicity score</span>
+                    <strong id="toxicity-score">--</strong>
+                </div>
+
+                <progress id="toxicity-progress"
+                          value="0" max="1">
+                </progress>
+
+            </div>
+
+            <div class="toxicity-item">
+
+                <div class="metric-row">
+                    <span>Directional order flow</span>
+                    <strong id="flow-score">--</strong>
+                </div>
+
+                <progress id="flow-progress"
+                          value="0" max="1">
+                </progress>
+
+            </div>
+
+            <div class="toxicity-item">
+
+                <div class="metric-row">
+                    <span>Volatility shock</span>
+                    <strong id="shock-score">--</strong>
+                </div>
+
+                <progress id="shock-progress"
+                          value="0" max="1">
+                </progress>
+
+            </div>
+
+            <div class="toxicity-item">
+
+                <div class="metric-row">
+                    <span>Adverse execution markouts</span>
+                    <strong id="markout-score">--</strong>
+                </div>
+
+                <progress id="markout-progress"
+                          value="0" max="1">
+                </progress>
+
+            </div>
+
+            <p class="muted">
+                Toxicity combines directional flow,
+                volatility shocks and observed execution markouts.
+                These are heuristic risk scores,
+                not calibrated probabilities.
+            </p>
+
+        </article>
+
+    </section>
+
+    <!-- RUNTIME SAFETY -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">ENGINEERING CORRECTNESS</p>
+                <h2>Runtime Safety Monitor</h2>
+
+                <p class="muted">
+                    Observed safety checks across all eight
+                    competing strategies.
+                </p>
+            </div>
+        </div>
+
+        <div class="invariant-grid">
+
+            <div class="invariant-card">
+                <h3>Inventory Limit</h3>
+                <strong id="check-inventory">--</strong>
+                <p class="muted">
+                    Exposure stays within +/-10 units.
+                </p>
+            </div>
+
+            <div class="invariant-card">
+                <h3>Quote Validity</h3>
+                <strong id="check-quotes">--</strong>
+                <p class="muted">
+                    Positive prices and uncrossed quotes.
+                </p>
+            </div>
+
+            <div class="invariant-card">
+                <h3>Halt Enforcement</h3>
+                <strong id="check-halt">--</strong>
+                <p class="muted">
+                    Halted strategies have no active quotes.
+                </p>
+            </div>
+
+            <div class="invariant-card">
+                <h3>Violation Counter</h3>
+                <strong id="check-violations">--</strong>
+                <p class="muted">
+                    No detected invariant violations.
+                </p>
+            </div>
+
+            <div class="invariant-card">
+                <h3>Liquidation Safety</h3>
+                <strong id="check-liquidations">--</strong>
+                <p class="muted">
+                    Halted positions are closed or pending
+                    the next observable market event.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="metric-row">
+            <span>Total simulated liquidations</span>
+            <strong id="liquidation-count">0</strong>
+        </div>
+
+        <p class="muted">
+            Runtime checks are empirical evidence,
+            not a formal proof of correctness.
+            Market gaps may cause losses beyond
+            the configured drawdown threshold.
+        </p>
+
+    </section>
+
+    <!-- EXECUTION AUDIT -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <div>
+                <p class="eyebrow">EXECUTION AUDIT</p>
+                <h2>Recent Fusion Trades</h2>
+            </div>
+
+            <button id="export-btn"
+                    class="btn btn-secondary"
+                    type="button">
+                Export Session JSON
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="trades-table">
+
+                <thead>
+                    <tr>
+                        <th>EVENT</th>
+                        <th>SIDE</th>
+                        <th>PRICE</th>
+                        <th>QUANTITY</th>
+                        <th>FEE</th>
+                        <th>TYPE</th>
+                    </tr>
+                </thead>
+
+                <tbody id="trades-body">
+                    <tr>
+                        <td colspan="6">
+                            No executions yet.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- ATTACK TIMELINE -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <div>
+                <p class="eyebrow">SESSION TRACEABILITY</p>
+                <h2>Attack Timeline</h2>
+            </div>
+
+            <span class="status-badge">
+                Seed:
+                <strong id="session-seed">42</strong>
+            </span>
+
+        </div>
+
+        <div id="attack-timeline" class="timeline">
+            <p class="muted">No attacks injected yet.</p>
+        </div>
+
+        <p class="muted">
+            The seed and attack schedule help reproduce
+            synthetic market experiments.
+            Session exports contain the available recent history
+            and results for all eight strategies.
+        </p>
+
+    </section>
+
+    <!-- MODEL LIMITATIONS -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">SCIENTIFIC TRANSPARENCY</p>
+                <h2>Benchmark Scope &amp; Limitations</h2>
+            </div>
+        </div>
+
+        <div class="guide-grid">
+
+            <article class="guide-card">
+                <h3>Synthetic Execution</h3>
+                <p class="muted">
+                    Execution uses simulated fill probabilities
+                    and informed order flow.
+                    Exchange queue position, market impact
+                    and network latency are not modeled.
+                </p>
+            </article>
+
+            <article class="guide-card">
+                <h3>Liquidation Assumptions</h3>
+                <p class="muted">
+                    Simulated liquidation assumes sufficient
+                    executable liquidity at the modeled
+                    best bid or ask, with execution fees.
+                </p>
+            </article>
+
+            <article class="guide-card">
+                <h3>Performance Trade-offs</h3>
+                <p class="muted">
+                    Fusion led the adversarial holdout in mean PnL.
+                    Hybrid led the broader robustness experiment.
+                    Neither guarantees profits or universal superiority.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <p>
+        <strong>NEXUS-MM</strong>
+        | Yubi Engineering Campus Challenge
+        | Problem 03
+    </p>
+
+    <p class="muted">
+        Research simulation only.
+        No real orders are submitted.
+        Synthetic performance does not guarantee
+        profitability in real financial markets.
+    </p>
+
+</footer>
+
+</body>
+</html>

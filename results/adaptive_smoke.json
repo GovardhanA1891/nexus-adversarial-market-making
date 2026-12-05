@@ -1,0 +1,181 @@
+{
+  "seeds": [
+    60000
+  ],
+  "events_per_episode": 1100,
+  "market_events": 1100,
+  "strategy_event_evaluations": 6600,
+  "elapsed_seconds": 0.492160799971316,
+  "summaries": [
+    {
+      "model": "nexus_hybrid",
+      "episodes": 1,
+      "mean_pnl": 5.889265994022549,
+      "total_pnl": 5.889265994022549,
+      "profitability_pct": 100.0,
+      "mean_drawdown": 7.25876295728267,
+      "worst_drawdown": 7.25876295728267,
+      "worst_pnl": 5.889265994022549,
+      "halt_pct": 0.0,
+      "mean_fills": 187,
+      "violations": 0,
+      "pending_liquidations": 0
+    },
+    {
+      "model": "nexus_adaptive",
+      "episodes": 1,
+      "mean_pnl": -3.280014539,
+      "total_pnl": -3.280014539,
+      "profitability_pct": 0.0,
+      "mean_drawdown": 14.6227438599999,
+      "worst_drawdown": 14.6227438599999,
+      "worst_pnl": -3.280014539,
+      "halt_pct": 0.0,
+      "mean_fills": 109,
+      "violations": 0,
+      "pending_liquidations": 0
+    },
+    {
+      "model": "toxicity_adaptive",
+      "episodes": 1,
+      "mean_pnl": -7.852023384500963,
+      "total_pnl": -7.852023384500963,
+      "profitability_pct": 0.0,
+      "mean_drawdown": 18.001150995225544,
+      "worst_drawdown": 18.001150995225544,
+      "worst_pnl": -7.852023384500963,
+      "halt_pct": 0.0,
+      "mean_fills": 199,
+      "violations": 0,
+      "pending_liquidations": 0
+    },
+    {
+      "model": "nexus_edge",
+      "episodes": 1,
+      "mean_pnl": -20.688523913,
+      "total_pnl": -20.688523913,
+      "profitability_pct": 0.0,
+      "mean_drawdown": 36.77208886800145,
+      "worst_drawdown": 36.77208886800145,
+      "worst_pnl": -20.688523913,
+      "halt_pct": 100.0,
+      "mean_fills": 91,
+      "violations": 0,
+      "pending_liquidations": 0
+    },
+    {
+      "model": "signal_adaptive",
+      "episodes": 1,
+      "mean_pnl": -44.716356991,
+      "total_pnl": -44.716356991,
+      "profitability_pct": 0.0,
+      "mean_drawdown": 54.34242592100054,
+      "worst_drawdown": 54.34242592100054,
+      "worst_pnl": -44.716356991,
+      "halt_pct": 100.0,
+      "mean_fills": 378,
+      "violations": 0,
+      "pending_liquidations": 0
+    },
+    {
+      "model": "baseline",
+      "episodes": 1,
+      "mean_pnl": -53.551493654,
+      "total_pnl": -53.551493654,
+      "profitability_pct": 0.0,
+      "mean_drawdown": 62.512680863999776,
+      "worst_drawdown": 62.512680863999776,
+      "worst_pnl": -53.551493654,
+      "halt_pct": 100.0,
+      "mean_fills": 377,
+      "violations": 0,
+      "pending_liquidations": 0
+    }
+  ],
+  "acceptance_checks": {
+    "Higher mean profit than Edge": true,
+    "Higher profitability than Edge": false,
+    "Profitability at least 70%": false,
+    "Mean drawdown below 12": false,
+    "Halt rate below 10%": true,
+    "Lower halt rate than Edge": true,
+    "Higher mean profit than Hybrid": false,
+    "Zero detected violations": true,
+    "Zero pending liquidations": true
+  },
+  "qualified_for_holdout": false,
+  "episodes": {
+    "baseline": [
+      {
+        "seed": 60000,
+        "pnl": -53.551493654,
+        "drawdown": 62.512680863999776,
+        "halted": true,
+        "fills": 377,
+        "inventory": 0.0,
+        "violations": 0,
+        "liquidation_pending": false
+      }
+    ],
+    "signal_adaptive": [
+      {
+        "seed": 60000,
+        "pnl": -44.716356991,
+        "drawdown": 54.34242592100054,
+        "halted": true,
+        "fills": 378,
+        "inventory": 0.0,
+        "violations": 0,
+        "liquidation_pending": false
+      }
+    ],
+    "toxicity_adaptive": [
+      {
+        "seed": 60000,
+        "pnl": -7.852023384500963,
+        "drawdown": 18.001150995225544,
+        "halted": false,
+        "fills": 199,
+        "inventory": 0.777,
+        "violations": 0,
+        "liquidation_pending": false
+      }
+    ],
+    "nexus_hybrid": [
+      {
+        "seed": 60000,
+        "pnl": 5.889265994022549,
+        "drawdown": 7.25876295728267,
+        "halted": false,
+        "fills": 187,
+        "inventory": 0.498,
+        "violations": 0,
+        "liquidation_pending": false
+      }
+    ],
+    "nexus_edge": [
+      {
+        "seed": 60000,
+        "pnl": -20.688523913,
+        "drawdown": 36.77208886800145,
+        "halted": true,
+        "fills": 91,
+        "inventory": 0.0,
+        "violations": 0,
+        "liquidation_pending": false
+      }
+    ],
+    "nexus_adaptive": [
+      {
+        "seed": 60000,
+        "pnl": -3.280014539,
+        "drawdown": 14.6227438599999,
+        "halted": false,
+        "fills": 109,
+        "inventory": 0.0,
+        "violations": 0,
+        "liquidation_pending": false
+      }
+    ]
+  }
+}
