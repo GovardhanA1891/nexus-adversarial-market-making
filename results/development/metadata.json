@@ -1,0 +1,210 @@
+{
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "steps_per_episode": 5000,
+  "seeds_per_scenario": 5,
+  "seed_start": 100,
+  "seed_end": 104,
+  "scenarios": [
+    "normal",
+    "volatile",
+    "uptrend",
+    "downtrend",
+    "crash",
+    "adversarial",
+    "regime_shift"
+  ],
+  "models": [
+    "baseline",
+    "signal_adaptive",
+    "toxicity_adaptive",
+    "nexus_hybrid"
+  ],
+  "model_configs": {
+    "baseline": {
+      "signals": {
+        "volatility_alpha": 0.1,
+        "momentum_alpha": 0.15,
+        "flow_alpha": 0.2,
+        "volatility_floor": 0.01,
+        "initial_volatility": 0.05
+      },
+      "toxicity": {
+        "flow_alpha": 0.15,
+        "volatility_alpha": 0.02,
+        "markout_alpha": 0.15,
+        "initial_volatility": 0.05,
+        "volatility_floor": 0.01,
+        "flow_weight": 0.4,
+        "shock_weight": 0.35,
+        "markout_weight": 0.25,
+        "shock_threshold": 3.0,
+        "markout_scale": 0.1,
+        "warmup_trades": 10
+      },
+      "strategy": {
+        "risk_aversion": 0.1,
+        "arrival_sensitivity": 15.0,
+        "risk_horizon": 5.0,
+        "min_half_spread": 0.02,
+        "max_half_spread": 5.0,
+        "base_quantity": 1.0,
+        "momentum_weight": 0.5,
+        "flow_weight": 0.25,
+        "max_signal_shift": 0.5,
+        "max_inventory_shift": 2.0,
+        "toxicity_multiplier": 2.0
+      },
+      "risk": {
+        "max_inventory": 10.0,
+        "max_order_quantity": 1.0,
+        "max_drawdown": 25.0,
+        "max_order_notional": 500.0,
+        "tick_size": 0.01,
+        "quantity_step": 0.001
+      },
+      "enable_toxicity": false,
+      "enable_directional_signals": false
+    },
+    "signal_adaptive": {
+      "signals": {
+        "volatility_alpha": 0.1,
+        "momentum_alpha": 0.15,
+        "flow_alpha": 0.2,
+        "volatility_floor": 0.01,
+        "initial_volatility": 0.05
+      },
+      "toxicity": {
+        "flow_alpha": 0.15,
+        "volatility_alpha": 0.02,
+        "markout_alpha": 0.15,
+        "initial_volatility": 0.05,
+        "volatility_floor": 0.01,
+        "flow_weight": 0.4,
+        "shock_weight": 0.35,
+        "markout_weight": 0.25,
+        "shock_threshold": 3.0,
+        "markout_scale": 0.1,
+        "warmup_trades": 10
+      },
+      "strategy": {
+        "risk_aversion": 0.1,
+        "arrival_sensitivity": 15.0,
+        "risk_horizon": 5.0,
+        "min_half_spread": 0.02,
+        "max_half_spread": 5.0,
+        "base_quantity": 1.0,
+        "momentum_weight": 0.5,
+        "flow_weight": 0.25,
+        "max_signal_shift": 0.5,
+        "max_inventory_shift": 2.0,
+        "toxicity_multiplier": 2.0
+      },
+      "risk": {
+        "max_inventory": 10.0,
+        "max_order_quantity": 1.0,
+        "max_drawdown": 25.0,
+        "max_order_notional": 500.0,
+        "tick_size": 0.01,
+        "quantity_step": 0.001
+      },
+      "enable_toxicity": false,
+      "enable_directional_signals": true
+    },
+    "toxicity_adaptive": {
+      "signals": {
+        "volatility_alpha": 0.1,
+        "momentum_alpha": 0.15,
+        "flow_alpha": 0.2,
+        "volatility_floor": 0.01,
+        "initial_volatility": 0.05
+      },
+      "toxicity": {
+        "flow_alpha": 0.15,
+        "volatility_alpha": 0.02,
+        "markout_alpha": 0.15,
+        "initial_volatility": 0.05,
+        "volatility_floor": 0.01,
+        "flow_weight": 0.4,
+        "shock_weight": 0.35,
+        "markout_weight": 0.25,
+        "shock_threshold": 3.0,
+        "markout_scale": 0.1,
+        "warmup_trades": 10
+      },
+      "strategy": {
+        "risk_aversion": 0.1,
+        "arrival_sensitivity": 15.0,
+        "risk_horizon": 5.0,
+        "min_half_spread": 0.02,
+        "max_half_spread": 5.0,
+        "base_quantity": 1.0,
+        "momentum_weight": 0.5,
+        "flow_weight": 0.25,
+        "max_signal_shift": 0.5,
+        "max_inventory_shift": 2.0,
+        "toxicity_multiplier": 2.0
+      },
+      "risk": {
+        "max_inventory": 10.0,
+        "max_order_quantity": 1.0,
+        "max_drawdown": 25.0,
+        "max_order_notional": 500.0,
+        "tick_size": 0.01,
+        "quantity_step": 0.001
+      },
+      "enable_toxicity": true,
+      "enable_directional_signals": false
+    },
+    "nexus_hybrid": {
+      "signals": {
+        "volatility_alpha": 0.1,
+        "momentum_alpha": 0.15,
+        "flow_alpha": 0.2,
+        "volatility_floor": 0.01,
+        "initial_volatility": 0.05
+      },
+      "toxicity": {
+        "flow_alpha": 0.15,
+        "volatility_alpha": 0.02,
+        "markout_alpha": 0.15,
+        "initial_volatility": 0.05,
+        "volatility_floor": 0.01,
+        "flow_weight": 0.4,
+        "shock_weight": 0.35,
+        "markout_weight": 0.25,
+        "shock_threshold": 3.0,
+        "markout_scale": 0.1,
+        "warmup_trades": 10
+      },
+      "strategy": {
+        "risk_aversion": 0.1,
+        "arrival_sensitivity": 15.0,
+        "risk_horizon": 5.0,
+        "min_half_spread": 0.02,
+        "max_half_spread": 5.0,
+        "base_quantity": 1.0,
+        "momentum_weight": 0.5,
+        "flow_weight": 0.25,
+        "max_signal_shift": 0.5,
+        "max_inventory_shift": 2.0,
+        "toxicity_multiplier": 2.0
+      },
+      "risk": {
+        "max_inventory": 10.0,
+        "max_order_quantity": 1.0,
+        "max_drawdown": 25.0,
+        "max_order_notional": 500.0,
+        "tick_size": 0.01,
+        "quantity_step": 0.001
+      },
+      "enable_toxicity": true,
+      "enable_directional_signals": true
+    }
+  },
+  "episodes": 140,
+  "total_market_steps": 700000,
+  "elapsed_seconds": 50.43849879998015,
+  "invariant_violations": 0
+}

@@ -1,0 +1,6 @@
+# NEXUS-MM
+# Runtime dependencies: Python standard library only
+
+# Testing dependencies
+pytest==8.3.5
+hypothesis==6.131.9
